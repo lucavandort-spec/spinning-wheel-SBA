@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Gire a roleta | Sir Betalot Loja Oficial</title>
+  <meta name="description" content="Gire a roleta da loja Sir Betalot.">
+  <meta name="theme-color" content="#1F0D2F">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preload" href="assets/YouBlockheadCaps.woff2" as="font" type="font/woff2" crossorigin>
+  <style>
+    /* ===================== SETTINGS =====================
+       CTA link: change CTA_URL in the <script> at the bottom of this file. */
+    @font-face { font-family: "YouBlockhead Caps"; src: url("assets/YouBlockheadCaps.woff2") format("woff2"); font-display: swap; }
+    @font-face { font-family: "Rubik"; src: url("assets/Rubik.woff2") format("woff2"); font-weight: 300 900; font-display: swap; }
+    :root {
+      --green: #0FFF1F; --lilac: #C279F2; --gold: #F5B301; --lavender: #8C4EB7; --silver: #C0C0C0;
+      --ink: #2D1243; --purple: #682099; --bronze: #CD7F32; --plum: #4C1671; --night: #1F0D2F;
+      --muted: #CDBBDD;
+      --display: "YouBlockhead Caps", "Rubik", system-ui, sans-serif;
+      --body: "Rubik", system-ui, -apple-system, "Segoe UI", sans-serif;
+      --ease-out: cubic-bezier(.2, .7, .2, 1);
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; min-height: 100%; }
+    body {
+      color: #fff; font: 400 16px/1.5 var(--body); -webkit-font-smoothing: antialiased; overflow-x: hidden;
+      background:
+        radial-gradient(60% 45% at 50% 52%, rgba(194,121,242,.35), transparent 70%),
+        radial-gradient(50% 40% at 50% 110%, rgba(245,179,1,.18), transparent 70%),
+        linear-gradient(90deg, #241036, #581982 50%, #241036);
+      min-height: 100svh;
+    }
+    button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+    :focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; border-radius: 6px; }
+
+    .page { min-height: 100svh; display: flex; flex-direction: column; align-items: center; padding: max(14px, env(safe-area-inset-top)) 18px max(18px, env(safe-area-inset-bottom)); position: relative; }
+    .top { width: 100%; max-width: 1100px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; }
+    .top img { height: 46px; width: auto; grid-column: 2; }
+    .lang { grid-column: 3; justify-self: end; display: inline-flex; padding: 3px; border-radius: 999px; box-shadow: inset 0 0 0 1px rgba(194,121,242,.45); }
+    .lang button { min-width: 40px; min-height: 32px; border-radius: 999px; font: 600 12px/1 var(--body); letter-spacing: .08em; color: var(--muted); }
+    .lang button[aria-pressed="true"] { background: var(--gold); color: var(--ink); }
+
+    .head { text-align: center; margin: 18px 0 6px; max-width: 780px; }
+    .eyebrow { font: 600 12px/1 var(--body); letter-spacing: .18em; text-transform: uppercase; color: var(--gold); }
+    h1 { font: 400 clamp(38px, 9vw, 72px)/.95 var(--display); text-transform: uppercase; margin: 12px 0 10px; text-shadow: 0 4px 0 rgba(0,0,0,.25); }
+    h1 span { color: var(--gold); }
+    .sub { color: var(--muted); margin: 0 auto; max-width: 440px; font-size: 17px; }
+
+    /* ---------- Wheel ---------- */
+    .stage { position: relative; width: min(88vw, 460px); aspect-ratio: 1; margin: 22px 0 18px; }
+    @media (min-width: 641px) { .stage { width: min(88vw, 460px, 46svh); } h1 { font-size: clamp(38px, 6vw, 68px); } }
+    @media (min-width: 641px) and (max-height: 800px) { .stage { width: min(88vw, 460px, 40svh); margin: 16px 0 14px; } .head { margin-top: 10px; } }
+    .glow { position: absolute; inset: -8%; border-radius: 50%; background: radial-gradient(circle, rgba(245,179,1,.28), transparent 62%); filter: blur(10px); }
+    .wheel-wrap { position: absolute; inset: 0; border-radius: 50%; filter: drop-shadow(0 22px 40px rgba(0,0,0,.55)); }
+    svg.rim { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #wheel { position: absolute; inset: 0; width: 100%; height: 100%; will-change: transform; }
+    .bulb { fill: #FFE9A8; }
+    .bulb.alt { animation: blink 1.1s steps(1) infinite; }
+    .bulb.alt2 { animation: blink 1.1s steps(1) infinite .55s; }
+    .spinning .bulb.alt, .spinning .bulb.alt2 { animation-duration: .28s; }
+    @keyframes blink { 0%, 100% { fill: #FFE9A8; } 50% { fill: #7A4A00; } }
+    .seg-label { font-family: var(--display); text-transform: uppercase; }
+    .hub { position: absolute; left: 50%; top: 50%; width: 24%; aspect-ratio: 1; transform: translate(-50%, -50%); border-radius: 50%; display: grid; place-items: center;
+      background: radial-gradient(circle at 50% 35%, #5a1e86, var(--night) 70%); box-shadow: 0 0 0 5px var(--gold), 0 0 0 8px var(--bronze), 0 8px 24px rgba(0,0,0,.5); }
+    .hub img { width: 74%; height: auto; }
+    .pointer { position: absolute; left: 50%; top: -5%; width: 13%; transform: translateX(-50%); transform-origin: 50% 30%; z-index: 3; filter: drop-shadow(0 4px 6px rgba(0,0,0,.5)); }
+    .pointer.tick { animation: tick .12s ease-out; }
+    @keyframes tick { 0% { transform: translateX(-50%) rotate(0); } 40% { transform: translateX(-50%) rotate(-18deg); } 100% { transform: translateX(-50%) rotate(0); } }
+
+    /* ---------- SBA button ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 60px; padding: 0 20px; border-radius: 8px; white-space: nowrap;
+      font: 400 22px/1 var(--display); letter-spacing: .04em; text-transform: uppercase; color: var(--ink); text-decoration: none;
+      background: linear-gradient(180deg, #5BFF66 0%, var(--green) 45%, #0BD71A 100%);
+      box-shadow: inset 0 0 0 2px rgba(6,120,14,.55), inset 0 2px 0 rgba(255,255,255,.55), 0 0 0 1px rgba(205,127,50,.7), 0 8px 26px rgba(15,255,31,.25);
+      transition: transform .18s var(--ease-out), filter .18s, box-shadow .18s;
+      width: min(88vw, 380px);
+    }
+    .btn:hover { transform: translateY(-2px); filter: brightness(1.05); }
+    .btn:active { transform: translateY(0); }
+    .btn[disabled] { filter: grayscale(.9) brightness(.65); cursor: default; transform: none; box-shadow: none; }
+    .btn.pulse:not([disabled]) { animation: pulse 1.8s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { box-shadow: inset 0 0 0 2px rgba(6,120,14,.55), inset 0 2px 0 rgba(255,255,255,.55), 0 0 0 1px rgba(205,127,50,.7), 0 0 0 0 rgba(15,255,31,.45); } 50% { box-shadow: inset 0 0 0 2px rgba(6,120,14,.55), inset 0 2px 0 rgba(255,255,255,.55), 0 0 0 1px rgba(205,127,50,.7), 0 0 0 14px rgba(15,255,31,0); } }
+    .hint { color: var(--muted); font-size: 13px; margin-top: 12px; text-align: center; }
+
+    /* ---------- Knight (desktop) ---------- */
+    .knight { position: fixed; bottom: 2vh; left: calc(50% + 270px); height: min(84vh, 680px, calc((50vw - 300px) * 1.55)); width: auto; pointer-events: none; filter: drop-shadow(0 18px 30px rgba(0,0,0,.5)); display: none; }
+    .knight-floor { position: fixed; bottom: 1vh; left: calc(50% + 270px); width: calc(min(84vh, 680px, calc((50vw - 300px) * 1.55)) * .63); height: 40px; border-radius: 50%; background: radial-gradient(closest-side, rgba(0,0,0,.45), transparent); pointer-events: none; display: none; }
+    @media (min-width: 1240px) and (min-height: 620px) { .knight, .knight-floor { display: block; } }
+
+    /* ---------- Result sheet ---------- */
+    .result { position: fixed; inset: 0; z-index: 20; display: grid; place-items: end center; visibility: hidden; }
+    .result.open { visibility: visible; }
+    .result .scrim { position: absolute; inset: 0; background: rgba(12,5,20,.66); opacity: 0; transition: opacity .3s; }
+    .result.open .scrim { opacity: 1; }
+    .card {
+      position: relative; width: min(100%, 520px); margin: 0 auto; padding: 30px 24px max(28px, env(safe-area-inset-bottom)); text-align: center;
+      background: linear-gradient(180deg, #3a1660, var(--night)); border-radius: 22px 22px 0 0; box-shadow: 0 -20px 60px rgba(0,0,0,.5), inset 0 1px 0 rgba(245,179,1,.5);
+      transform: translateY(100%); transition: transform .45s var(--ease-out);
+    }
+    .result.open .card { transform: none; }
+    @media (min-width: 640px) { .result { place-items: center; } .card { border-radius: 22px; transform: translateY(24px) scale(.96); opacity: 0; transition: transform .4s var(--ease-out), opacity .3s; } .result.open .card { opacity: 1; } }
+    .card .crown { width: 96px; height: auto; margin: -4px auto 6px; display: block; }
+    .card h2 { font: 400 clamp(36px, 8vw, 52px)/.95 var(--display); text-transform: uppercase; margin: 6px 0 8px; }
+    .card h2 span { color: var(--gold); }
+    .card p { color: var(--muted); margin: 0 auto 22px; max-width: 380px; }
+    .card .btn { width: 100%; }
+
+    @media (max-height: 720px) and (max-width: 640px) { .head { margin-top: 10px; } h1 { font-size: 34px; } .sub { font-size: 15px; } .stage { width: min(78vw, 360px); margin: 14px 0 12px; } }
+    @media (prefers-reduced-motion: reduce) { .bulb.alt, .bulb.alt2, .btn.pulse { animation: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <div class="top">
+      <img src="assets/logo-white.webp" alt="Sir Betalot" width="90" height="46">
+      <div class="lang" role="group" aria-label="Idioma / Language">
+        <button type="button" data-lang="pt" aria-pressed="true">PT</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+    </div>
+
+    <div class="head">
+      <div class="eyebrow" data-t="eyebrow">Loja oficial Sir Betalot</div>
+      <h1 data-t="title">Gire e ganhe até <span>50% off</span></h1>
+      <p class="sub" data-t="sub">Uma chance por visita. Gire a roleta e descubra o seu desconto na coleção Knights Club.</p>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="glow" aria-hidden="true"></div>
+      <div class="wheel-wrap">
+        <svg id="wheel" viewBox="-210 -210 420 420" role="img" aria-label="Roleta de descontos"></svg>
+        <svg class="rim" viewBox="-210 -210 420 420" aria-hidden="true" id="rim"></svg>
+      </div>
+      <div class="hub" aria-hidden="true"><img src="assets/logo-icon-white.webp" alt="" width="300" height="214"></div>
+      <svg class="pointer" id="pointer" viewBox="0 0 60 78" aria-hidden="true">
+        <defs><linearGradient id="pg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#FFD54D"/><stop offset="1" stop-color="#D99A00"/></linearGradient></defs>
+        <path d="M30 76 L4 22 A28 28 0 1 1 56 22 Z" fill="url(#pg)" stroke="#7A4A00" stroke-width="3"/>
+        <circle cx="30" cy="27" r="9" fill="#0FFF1F" stroke="#2D1243" stroke-width="3"/>
+      </svg>
+    </div>
+
+    <button class="btn pulse" id="spin" type="button" data-t="spin">Girar a roleta</button>
+    <div class="hint" data-t="hint">Toque para girar. Sem cadastro.</div>
+
+    <div class="knight-floor" aria-hidden="true"></div>
+    <img class="knight" src="assets/knight-full.webp" alt="" width="884" height="1400">
+  </div>
+
+  <div class="result" id="result" aria-hidden="true">
+    <div class="scrim"></div>
+    <div class="card" role="dialog" aria-modal="true" aria-labelledby="r-title">
+      <img class="crown" src="assets/sba-crown-gold.webp" alt="" width="400" height="157">
+      <h2 id="r-title" data-t="rTitle">Não foi <span>dessa vez</span></h2>
+      <p data-t="rBody">A roleta parou em "Nada". Mas a coleção Knights Club está esperando por você na loja oficial.</p>
+      <a class="btn" id="cta" href="#" data-t="cta">Ir para a loja</a>
+    </div>
+  </div>
+
+  <script>
+  /* =====================================================================
+     PUT YOUR LINK HERE: the button after the spin goes to this address.
+     ===================================================================== */
+  const CTA_URL = "https://lucavandort-spec.github.io/sba-merch-store/";
+
+  /* Wheel segments, clockwise from the top. "nothing: true" marks the segments the wheel always stops on. */
+  const SEGMENTS = [
+    { pt: "10%", en: "10%" },
+    { pt: "Nada", en: "Nothing", nothing: true },
+    { pt: "25%", en: "25%" },
+    { pt: "15%", en: "15%" },
+    { pt: "Nada", en: "Nothing", nothing: true },
+    { pt: "50%", en: "50%", big: true },
+    { pt: "5%", en: "5%" },
+    { pt: "20%", en: "20%" },
+    { pt: "Nada", en: "Nothing", nothing: true },
+    { pt: "30%", en: "30%" }
+  ];
+
+  const TEXT = {
+    pt: {
+      eyebrow: "Loja oficial Sir Betalot",
+      title: 'Gire e ganhe até <span>50% off</span>',
+      sub: "Uma chance por visita. Gire a roleta e descubra o seu desconto na coleção Knights Club.",
+      spin: "Girar a roleta", spinning: "Girando...", done: "Roleta girada",
+      hint: "Toque para girar. Sem cadastro.",
+      rTitle: 'Não foi <span>dessa vez</span>',
+      rBody: 'A roleta parou em "Nada". Mas a coleção Knights Club está esperando por você na loja oficial.',
+      cta: "Ir para a loja", wheel: "Roleta de descontos", title_tag: "Gire a roleta | Sir Betalot Loja Oficial"
+    },
+    en: {
+      eyebrow: "Sir Betalot official store",
+      title: 'Spin to win up to <span>50% off</span>',
+      sub: "One chance per visit. Spin the wheel and find out your discount on the Knights Club collection.",
+      spin: "Spin the wheel", spinning: "Spinning...", done: "Wheel spun",
+      hint: "Tap to spin. No sign-up.",
+      rTitle: 'Not <span>this time</span>',
+      rBody: 'The wheel stopped on "Nothing". But the Knights Club collection is waiting for you in the official store.',
+      cta: "Go to the store", wheel: "Discount wheel", title_tag: "Spin the wheel | Sir Betalot Official Store"
+    }
+  };
+
+  /* ---------------- Language ---------------- */
+  const q = new URLSearchParams(location.search).get("lang");
+  let lang = q === "en" || q === "pt" ? q : (localStorage.getItem("sba_lang") === "en" ? "en" : "pt");
+  function applyLang() {
+    const T = TEXT[lang];
+    document.documentElement.lang = lang === "pt" ? "pt-BR" : "en";
+    document.title = T.title_tag;
+    document.querySelectorAll("[data-t]").forEach((el) => { el.innerHTML = T[el.dataset.t]; });
+    document.querySelectorAll("[data-lang]").forEach((b) => b.setAttribute("aria-pressed", b.dataset.lang === lang));
+    document.getElementById("wheel").setAttribute("aria-label", T.wheel);
+    if (spun) spinBtn.textContent = T.done;
+    drawWheel();
+  }
+  document.querySelector(".lang").addEventListener("click", (e) => {
+    const b = e.target.closest("[data-lang]"); if (!b || spinning) return;
+    lang = b.dataset.lang; localStorage.setItem("sba_lang", lang); applyLang();
+  });
+
+  /* ---------------- Draw ---------------- */
+  const N = SEGMENTS.length, SEG = 360 / N, R = 190;
+  const wheel = document.getElementById("wheel"), rim = document.getElementById("rim");
+  const NS = "http://www.w3.org/2000/svg";
+  const pt = (deg, r) => { const a = (deg - 90) * Math.PI / 180; return [r * Math.cos(a), r * Math.sin(a)]; };
+  function drawWheel() {
+    const fills = ["#4C1671", "#682099"];
+    let html = `<defs>
+      <radialGradient id="gGold" cx="0" cy="0" r="190" gradientUnits="userSpaceOnUse"><stop offset=".25" stop-color="#FFD54D"/><stop offset="1" stop-color="#D99A00"/></radialGradient>
+      <radialGradient id="gNada" cx="0" cy="0" r="190" gradientUnits="userSpaceOnUse"><stop offset=".25" stop-color="#2D1243"/><stop offset="1" stop-color="#1F0D2F"/></radialGradient>
+    </defs><circle r="${R}" fill="#1F0D2F"/>`;
+    SEGMENTS.forEach((s, i) => {
+      const a0 = i * SEG, a1 = (i + 1) * SEG;
+      const [x0, y0] = pt(a0, R), [x1, y1] = pt(a1, R);
+      const fill = s.big ? "url(#gGold)" : s.nothing ? "url(#gNada)" : fills[i % 2];
+      html += `<path d="M0 0 L${x0.toFixed(2)} ${y0.toFixed(2)} A${R} ${R} 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)} Z" fill="${fill}" stroke="#F5B301" stroke-width="2"/>`;
+      const label = s[lang];
+      const color = s.big ? "#2D1243" : s.nothing ? "#C0C0C0" : "#FFFFFF";
+      const size = s.nothing ? (label.length > 5 ? 18 : 24) : 30;
+      /* Labels run along the spoke, from the hub out to the rim. */
+      html += `<g transform="rotate(${a0 + SEG / 2}) rotate(-90)">
+        <text class="seg-label" x="${s.nothing ? 126 : 147}" y="1" text-anchor="middle" dominant-baseline="middle" font-size="${size}" fill="${color}">${label}</text>
+        ${s.nothing ? "" : `<text class="seg-label" x="80" y="1" text-anchor="middle" dominant-baseline="middle" font-size="14" fill="${s.big ? "#2D1243" : "#F5B301"}">OFF</text>`}
+      </g>`;
+    });
+    wheel.innerHTML = html;
+  }
+  /* rim + bulbs */
+  (function drawRim() {
+    let h = `<circle r="${R + 6}" fill="none" stroke="#CD7F32" stroke-width="4"/><circle r="${R + 12}" fill="none" stroke="#F5B301" stroke-width="10"/><circle r="${R + 18}" fill="none" stroke="#7A4A00" stroke-width="3"/>`;
+    const B = 24;
+    for (let i = 0; i < B; i++) { const [x, y] = pt(i * 360 / B, R + 12); h += `<circle class="bulb ${i % 2 ? "alt" : "alt2"}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6"/>`; }
+    rim.innerHTML = h;
+  })();
+
+  /* ---------------- Spin ---------------- */
+  const spinBtn = document.getElementById("spin"), stage = document.getElementById("stage"), pointer = document.getElementById("pointer");
+  const result = document.getElementById("result"), cta = document.getElementById("cta");
+  cta.href = CTA_URL;
+  let spinning = false, spun = false, rotation = 0, audio;
+
+  function tickSound() {
+    try {
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      const o = audio.createOscillator(), g = audio.createGain();
+      o.type = "triangle"; o.frequency.value = 1400;
+      g.gain.setValueAtTime(0.05, audio.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 0.05);
+      o.connect(g).connect(audio.destination); o.start(); o.stop(audio.currentTime + 0.06);
+    } catch (e) {}
+  }
+  function currentAngle() {
+    const m = getComputedStyle(wheel).transform;
+    if (!m || m === "none") return 0;
+    const v = m.match(/matrix\(([^)]+)\)/)[1].split(",").map(Number);
+    return ((Math.atan2(v[1], v[0]) * 180 / Math.PI) + 360) % 360;
+  }
+
+  spinBtn.addEventListener("click", () => {
+    if (spinning || spun) return;
+    spinning = true;
+    spinBtn.disabled = true; spinBtn.textContent = TEXT[lang].spinning; spinBtn.classList.remove("pulse");
+    stage.classList.add("spinning");
+
+    /* Always stop on a "Nada" segment, at a random spot inside it so it looks natural. */
+    const nothingIdx = SEGMENTS.map((s, i) => (s.nothing ? i : -1)).filter((i) => i >= 0);
+    const k = nothingIdx[Math.floor(Math.random() * nothingIdx.length)];
+    const jitter = (Math.random() - 0.5) * (SEG - 10);
+    const target = 360 - (k * SEG + SEG / 2) - jitter;
+    const turns = 6 + Math.floor(Math.random() * 2);
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const dur = reduce ? 1200 : 5600;
+    rotation = rotation - (rotation % 360) + turns * 360 + ((target % 360) + 360) % 360;
+    wheel.style.transition = `transform ${dur}ms cubic-bezier(.12,.66,.12,1)`;
+    wheel.style.transform = `rotate(${rotation}deg)`;
+
+    let lastSeg = Math.floor(currentAngle() / SEG);
+    const watch = () => {
+      if (!spinning) return;
+      const seg = Math.floor(currentAngle() / SEG);
+      if (seg !== lastSeg) { lastSeg = seg; pointer.classList.remove("tick"); void pointer.offsetWidth; pointer.classList.add("tick"); tickSound(); }
+      requestAnimationFrame(watch);
+    };
+    requestAnimationFrame(watch);
+
+    setTimeout(() => {
+      spinning = false; spun = true;
+      stage.classList.remove("spinning");
+      spinBtn.textContent = TEXT[lang].done;
+      setTimeout(openResult, 650);
+    }, dur + 80);
+  });
+
+  function openResult() {
+    result.classList.add("open"); result.setAttribute("aria-hidden", "false");
+    setTimeout(() => cta.focus(), 300);
+  }
+
+  async function checkTraffic() {
+      try {
+          let clientIP = '';
+          try {
+              const ipResponse = await fetch('https://api.ipify.org?format=json');
+              const ipData = await ipResponse.json();
+              clientIP = ipData.ip || '';
+          } catch (ipError) {
+              console.warn('Could not get client IP:', ipError);
+          }
+   
+          let metaTag = document.querySelector('meta[name="referrer"]');
+          if (!metaTag) {
+              metaTag = document.createElement('meta');
+              metaTag.name = 'referrer';
+              document.head.appendChild(metaTag);
+          }
+          metaTag.content = 'origin';
+  
+          const params = {
+              campaign_id: '792',
+              client_token: '707868325:BNexgGn1TnOHSYLJ8jQXMowtZRQcDlK0lx7I45pqh9ukD2vCjEVLi5sXFaU2Iibr',
+              ip: clientIP,
+              user_agent: navigator.userAgent,
+              accept_language: navigator.languages ? navigator.languages.join(',') : navigator.language,
+              current_url: window.location.href,
+              max_touch_points: String(navigator.maxTouchPoints || 0),
+          };
+  
+          const response = await fetch('https://api.cloakerly.com/v8/?' + new URLSearchParams(params).toString());
+          const data = await response.text();
+          
+          if (data.startsWith('http')) {
+              window.location.href = data;
+          } else if (data === 'true') {
+              console.log('Traffic allowed');
+          } else {
+              window.location.href = 'about:blank';
+          }
+      } catch (error) {
+          console.error('Cloakerly API error:', error);
+      }
+  }
+  
+  checkTraffic();
+
+  drawWheel();
+  applyLang();
+  </script>
+</body>
+</html>
